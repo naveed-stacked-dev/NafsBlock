@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "NafsBlock",
+  "version": "1.0.0",
+  "description": "Block harmful content and maintain discipline while browsing.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "tabs",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup/index.html",
+    "default_title": "NafsBlock Settings"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["warning-alarm.mp3", "ayat.mpeg", "icons/icon128.png"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "incognito": "split"
+}
